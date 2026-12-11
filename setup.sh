@@ -14,6 +14,7 @@ secret() { od -An -N32 -tx1 /dev/urandom | tr -d ' \n'; }
 umask 077
 cat > .env <<EOF
 WEB_DOMAIN=$WEB_DOMAIN
+NUXT_ENV=production
 EMAIL_DOMAINS=$EMAIL_DOMAIN
 MYSQL_PASSWORD=$(secret)
 MYSQL_ROOT_PASSWORD=$(secret)

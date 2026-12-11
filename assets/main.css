@@ -13,4 +13,4 @@
   --color-dark-on-surface: #E0E2EA; --color-dark-on-surface-variant: #C0C7D3; --color-dark-outline-variant: #404752;
   --font-display: "Space Grotesk", sans-serif; --font-headline: "Space Grotesk", sans-serif;
 }
-html{background:#101419}body{margin:0;font-family:Geist,sans-serif}.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;vertical-align:middle}
+html{background:#101419;color-scheme:dark}body{margin:0;font-family:Geist,sans-serif;background:#101419;color:#e0e2ea}.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;vertical-align:middle}

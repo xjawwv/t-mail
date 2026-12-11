@@ -3,6 +3,7 @@ services:
     build: .
     expose: ["3000"]
     environment:
+      NUXT_ENV: ${NUXT_ENV:-production}
       DATABASE_URL: mysql://tmail:${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}@db:3306/tmail
       EMAIL_DOMAINS: ${EMAIL_DOMAINS:-}
     depends_on:
