@@ -16,9 +16,23 @@ const now = ref(Date.now())
 let ticker: ReturnType<typeof setInterval> | undefined
 async function openMailbox(name?: string) {
   busy.value = true
-  const requestedName = name?.trim().toLowerCase()
+  loadingInbox.value = true
+  const raw = name?.trim().toLowerCase()
+  const [requestedName, requestedDomain, extra] = raw?.includes('@') ? raw.split('@') : [raw, domain.value, undefined]
+  if (raw?.includes('@') && (!requestedName || !requestedDomain || extra || !domains.value.includes(requestedDomain))) {
+    notice.value = 'Alamat atau domain tidak valid.'
+    busy.value = false
+    loadingInbox.value = false
+    return
+  }
+  if (requestedDomain) domain.value = requestedDomain
+  address.value = ''
+  messages.value = []
+  selected.value = null
+  remaining.value = 3600
+  expires.value = Date.now() + 3600_000
   try {
-    const data = await $fetch<{address:string,expiresAt:string,messages:Message[]}>('/api/mailbox', { method: 'POST', body: { name: requestedName, domain: domain.value } })
+    const data = await $fetch<{address:string,expiresAt:string,messages:Message[]}>('/api/mailbox', { method: 'POST', body: { name: requestedName, domain: requestedDomain || domain.value } })
     address.value = data.address; expires.value = Date.parse(data.expiresAt); remaining.value = Math.max(0, Math.ceil((expires.value - Date.now()) / 1000))
     const inbox = await $fetch<{expiresAt:string,messages:Message[]}>('/api/mailbox', { query: { address: data.address } })
     messages.value = inbox.messages; selected.value = inbox.messages[0] || null
@@ -29,7 +43,7 @@ async function openMailbox(name?: string) {
     notice.value = error.data?.statusMessage || 'Tidak dapat membuka inbox.'
     if (requestedName) { address.value = `${requestedName}@${domain.value}`; messages.value = []; selected.value = null }
   }
-  finally { busy.value = false }
+  finally { busy.value = false; loadingInbox.value = false }
 }
 async function restoreMailbox(saved: string) {
   syncing.value = true
