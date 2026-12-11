@@ -1,0 +1,40 @@
+services:
+  app:
+    build: .
+    expose: ["3000"]
+    environment:
+      DATABASE_URL: mysql://tmail:${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}@db:3306/tmail
+      EMAIL_DOMAINS: ${EMAIL_DOMAINS:-}
+    depends_on:
+      db:
+        condition: service_healthy
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      WEB_DOMAIN: ${WEB_DOMAIN:?Set WEB_DOMAIN in .env}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on: [app]
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: tmail
+      MYSQL_USER: tmail
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/001-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  mysql-data:
+  caddy-data:
+  caddy-config:

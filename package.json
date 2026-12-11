@@ -1,0 +1,8 @@
+{
+  "name": "t-mail",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "nuxt dev --host 0.0.0.0", "build": "nuxt build", "preview": "nuxt preview --host 0.0.0.0" },
+  "dependencies": { "mysql2": "^3.14.1", "nuxt": "^3.17.5", "vue": "^3.5.13" },
+  "devDependencies": { "@tailwindcss/vite": "^4.1.8", "tailwindcss": "^4.1.8" }
+}

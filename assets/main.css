@@ -1,0 +1,16 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block');
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@theme {
+  --color-light-primary: #0061A4; --color-light-primary-container: #4EA8FF; --color-light-on-primary-container: #003C67;
+  --color-light-background: #F8F9FF; --color-light-surface: #F8F9FF; --color-light-surface-container-low: #F1F3FB;
+  --color-light-surface-container: #EBEEF5; --color-light-surface-container-high: #E5E8F0; --color-light-surface-container-highest: #E0E2EA;
+  --color-light-on-surface: #181C21; --color-light-on-surface-variant: #404752; --color-light-outline-variant: #C0C7D3;
+  --color-dark-primary: #9ECAFF; --color-dark-primary-container: #4EA8FF; --color-dark-on-primary-container: #003C67;
+  --color-dark-surface: #101419; --color-dark-surface-container-low: #181C21; --color-dark-surface-container: #1C2025;
+  --color-dark-surface-container-high: #262A30; --color-dark-surface-container-highest: #31353B;
+  --color-dark-on-surface: #E0E2EA; --color-dark-on-surface-variant: #C0C7D3; --color-dark-outline-variant: #404752;
+  --font-display: "Space Grotesk", sans-serif; --font-headline: "Space Grotesk", sans-serif;
+}
+html{background:#101419}body{margin:0;font-family:Geist,sans-serif}.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;vertical-align:middle}
