@@ -30,6 +30,32 @@ async function openMailbox(name?: string) {
   }
   finally { busy.value = false }
 }
+async function restoreMailbox(saved: string) {
+  syncing.value = true
+  const [savedName, savedDomain, extra] = saved.split('@')
+  if (!savedName || !savedDomain || extra || !domains.value.includes(savedDomain) || !/^[a-z0-9._-]{1,64}$/.test(savedName)) {
+    localStorage.removeItem('tmail-address')
+    await openMailbox()
+    syncing.value = false
+    return
+  }
+  domain.value = savedDomain
+  address.value = saved
+  try {
+    const data = await $fetch<{expiresAt:string,messages:Message[]}>('/api/mailbox', { query: { address: saved } })
+    expires.value = Date.parse(data.expiresAt)
+    remaining.value = Math.max(0, Math.ceil((expires.value - Date.now()) / 1000))
+    messages.value = data.messages
+    selected.value = data.messages[0] || null
+    notice.value = 'Inbox dipulihkan'
+  } catch (error: any) {
+    if (error.statusCode === 404 || error.status === 404) {
+      localStorage.removeItem('tmail-address')
+      address.value = ''
+      await openMailbox()
+    } else notice.value = error.data?.statusMessage || 'Gagal memulihkan inbox.'
+  } finally { syncing.value = false }
+}
 async function syncInbox() {
   if (!address.value || syncing.value) return
   syncing.value = true
@@ -51,8 +77,7 @@ onMounted(async () => {
   domains.value = await $fetch<string[]>('/api/domains').catch(() => ['t-mail.io', 'tm-box.net', 'voidmail.cc'])
   domain.value = domains.value[0] || ''
   const saved = localStorage.getItem('tmail-address') || ''
-  const [savedName, savedDomain, extra] = saved.split('@')
-  if (savedName && savedDomain && !extra && domains.value.includes(savedDomain)) { domain.value = savedDomain; await openMailbox(savedName) }
+  if (saved) await restoreMailbox(saved)
   else await openMailbox()
   ticker = setInterval(() => { now.value = Date.now(); remaining.value = Math.max(0, Math.ceil((expires.value - now.value) / 1000)) }, 1000)
 })
