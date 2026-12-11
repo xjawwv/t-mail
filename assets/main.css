@@ -14,3 +14,4 @@
   --font-display: "Space Grotesk", sans-serif; --font-headline: "Space Grotesk", sans-serif;
 }
 html{background:#101419;color-scheme:dark}body{margin:0;font-family:Geist,sans-serif;background:#101419;color:#e0e2ea}.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}.spin-icon{animation:spin .8s linear infinite}@media(prefers-reduced-motion:reduce){.spin-icon{animation-duration:2s}}
