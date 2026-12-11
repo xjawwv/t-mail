@@ -2,6 +2,7 @@ services:
   app:
     build: .
     expose: ["3000"]
+    ports: ["25:25"]
     environment:
       NUXT_ENV: ${NUXT_ENV:-production}
       NUXT_DATABASE_URL: mysql://tmail:${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}@db:3306/tmail

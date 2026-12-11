@@ -22,4 +22,4 @@ EOF
 chmod 600 .env
 docker compose up -d --build
 echo "T-mail berjalan. Pastikan DNS A/AAAA $WEB_DOMAIN mengarah ke IP VPS dan port 80/443 terbuka."
-echo "Email domain $EMAIL_DOMAIN tercatat di aplikasi; penerimaan SMTP perlu dikonfigurasi terpisah."
+echo "Untuk email, arahkan MX $EMAIL_DOMAIN ke hostname VPS dan buka port 25 TCP (firewall/provider)."

@@ -14,4 +14,4 @@ awk -v add="$domain" '/^EMAIL_DOMAINS=/ { print $0 "," add; next } { print }' .e
 chmod 600 "$tmp"; mv "$tmp" .env; trap - EXIT
 docker compose up -d --build app
 echo "Domain $domain ditambahkan ke pilihan alamat email."
-echo 'Arahkan record MX domain ke mail server SMTP; script ini tidak memasang layanan SMTP.'
+echo "Arahkan record MX $domain ke hostname VPS dan pastikan port 25 TCP terbuka."
