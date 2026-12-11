@@ -1,0 +1,589 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temp-mail — Studio Edition</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0061A4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4EA8FF',
+        'light-on-primary-container': '#003C67',
+        'light-secondary': '#446082',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#BAD7FD',
+        'light-on-secondary-container': '#415D7E',
+        'light-tertiary': '#815500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#DD9500',
+        'light-on-tertiary-container': '#513400',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F9FF',
+        'light-on-background': '#181C21',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#D7DAE1',
+        'light-surface-bright': '#F8F9FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F3FB',
+        'light-surface-container': '#EBEEF5',
+        'light-surface-container-high': '#E5E8F0',
+        'light-surface-container-highest': '#E0E2EA',
+        'light-on-surface': '#181C21',
+        'light-surface-variant': '#DCE3F0',
+        'light-on-surface-variant': '#404752',
+        'light-outline': '#707883',
+        'light-outline-variant': '#C0C7D3',
+        'light-inverse-surface': '#2D3136',
+        'light-inverse-on-surface': '#EEF1F8',
+        'light-inverse-primary': '#9ECAFF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#9ECAFF',
+        'dark-on-primary': '#003258',
+        'dark-primary-container': '#4EA8FF',
+        'dark-on-primary-container': '#003C67',
+        'dark-secondary': '#ACC9EF',
+        'dark-on-secondary': '#123251',
+        'dark-secondary-container': '#2E4B6B',
+        'dark-on-secondary-container': '#9EBBE0',
+        'dark-tertiary': '#FFB94C',
+        'dark-on-tertiary': '#442B00',
+        'dark-tertiary-container': '#DD9500',
+        'dark-on-tertiary-container': '#513400',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#222222',
+        'dark-on-background': '#F0F0F0',
+        'dark-surface': '#222222',
+        'dark-surface-dim': '#1B1B1B',
+        'dark-surface-bright': '#3D3D3D',
+        'dark-surface-container-lowest': '#181818',
+        'dark-surface-container-low': '#262626',
+        'dark-surface-container': '#2A2A2A',
+        'dark-surface-container-high': '#333333',
+        'dark-surface-container-highest': '#3E3E3E',
+        'dark-on-surface': '#F0F0F0',
+        'dark-surface-variant': '#444444',
+        'dark-on-surface-variant': '#B8B8B8',
+        'dark-outline': '#8E8E8E',
+        'dark-outline-variant': '#444444',
+        'dark-inverse-surface': '#E0E2EA',
+        'dark-inverse-on-surface': '#2D3136',
+        'dark-inverse-primary': '#0061A4',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-light-surface dark:bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Compact Top Bar -->
+    <header class="w-full border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+      <div class="w-full max-w-[1200px] mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="inline-flex items-center justify-center w-9 h-9 rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface tracking-tight" data-design-text-token="title-lg">Temp-mail</span>
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Anonymous disposable inbox</span>
+          </div>
+        </div>
+
+        <!-- Live Validity Status Pill -->
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs min-w-[180px]" aria-label="Email validity countdown">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Session</span>
+              <span id="validity-timer" class="font-mono text-label-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">52:18 left</span>
+            </div>
+            <div role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="87" id="validity-progressbar" class="w-full h-1.5 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest overflow-hidden">
+              <div id="validity-bar-fill" class="h-full rounded-full bg-light-primary-container dark:bg-dark-primary-container transition duration-surface-enter ease-surface-enter" style="width: 87%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 flex flex-col gap-gutter-lg w-full max-w-[1200px] mx-auto px-page-margin py-gutter-lg">
+      <!-- Top Command Strip: Active Address + Custom Switcher -->
+      <section aria-label="Temporary email controls" class="w-full rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-end gap-gutter-md">
+          <!-- Active Address Display + Actions -->
+          <div class="lg:col-span-7 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="temp-email-input" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">
+                Active Temporary Address
+              </label>
+              <span id="copy-status" class="font-label text-label-md text-light-primary dark:text-dark-primary opacity-0 transition duration-state-change ease-state-change" data-design-text-token="label-md" aria-live="polite">
+                Copied to clipboard
+              </span>
+            </div>
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-gutter-sm">
+              <input id="temp-email-input" type="text" readonly aria-label="Active temporary email address" value="nova.orbit84@t-mail.io" class="flex-1 min-w-0 px-gutter-md py-gutter-sm min-h-[44px] rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary transition duration-state-change ease-state-change">
+              <button id="copy-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-[44px] rounded bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container hover:opacity-90 active:scale-[0.98] transition duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+                <span id="copy-btn-label" class="font-label text-label-lg" data-design-text-token="label-lg">Copy</span>
+              </button>
+              <button id="refresh-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[44px] rounded border border-light-outline-variant dark:border-dark-outline-variant bg-transparent text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high active:scale-[0.98] transition duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Refresh</span>
+              </button>
+              <select id="custom-domain-select" aria-label="Email domain" class="px-gutter-md py-gutter-sm min-h-[44px] rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-high dark:bg-dark-surface-container-high font-mono text-body-md text-light-on-surface dark:text-dark-on-surface focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+                <option value="t-mail.io" class="bg-dark-surface-container text-dark-on-surface">@t-mail.io</option>
+                <option value="tm-box.net" class="bg-dark-surface-container text-dark-on-surface">@tm-box.net</option>
+                <option value="voidmail.cc" class="bg-dark-surface-container text-dark-on-surface">@voidmail.cc</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Custom / Recoverable Name Input -->
+          <div class="lg:col-span-5 flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="custom-name-input" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">
+                Custom or existing inbox
+              </label>
+              <span id="custom-status" class="font-label text-label-md text-light-primary dark:text-dark-primary opacity-0 transition duration-state-change ease-state-change" data-design-text-token="label-md" aria-live="polite">
+                Inbox opened
+              </span>
+            </div>
+            <form id="custom-email-form" class="flex items-center gap-gutter-sm">
+              <input id="custom-name-input" type="text" placeholder="rafa or rafa@t-mail.io" aria-label="Custom email name or full address" class="flex-1 min-w-0 px-gutter-md py-gutter-sm min-h-[44px] rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:outline-none focus:border-light-primary dark:focus:border-dark-primary focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary">
+              <button type="submit" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[44px] rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high active:scale-[0.98] transition duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Open</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Master-Detail Inbox Split -->
+      <section aria-label="Inbox workspace" class="flex-1 grid grid-cols-1 lg:grid-cols-12 items-stretch gap-gutter-lg">
+        <!-- Left Pane: Message List -->
+        <div class="lg:col-span-5 min-h-[480px] rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col overflow-hidden">
+          <header class="px-gutter-lg py-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary" aria-hidden="true">inbox</span>
+              <h1 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Inbox</h1>
+              <span id="inbox-count-badge" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest font-label text-label-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">
+                3 messages
+              </span>
+            </div>
+            <button id="sync-inbox-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Sync inbox" class="inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest transition duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">sync</span>
+            </button>
+          </header>
+
+          <div id="inbox-list" class="flex-1 p-gutter-md flex flex-col gap-gutter-sm">
+            <div role="button" tabindex="0" data-message-id="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="inbox-item w-full p-gutter-md rounded border border-light-primary dark:border-dark-primary bg-light-surface-container-high dark:bg-dark-surface-container-high transition duration-state-change ease-state-change cursor-pointer flex flex-col gap-gutter-xs">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-2 h-2 rounded-full bg-light-primary-container dark:bg-dark-primary-container shrink-0" aria-hidden="true"></span>
+                  <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">GitHub — Verify your new device</h2>
+                </div>
+                <span class="font-label text-label-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" data-design-text-token="label-md">2m ago</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                noreply@github.com · Your verification code is 482910.
+              </p>
+            </div>
+
+            <div role="button" tabindex="0" data-message-id="1" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="inbox-item w-full p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition duration-state-change ease-state-change cursor-pointer flex flex-col gap-gutter-xs">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-2 h-2 rounded-full bg-light-primary-container dark:bg-dark-primary-container shrink-0" aria-hidden="true"></span>
+                  <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">Figma — Magic sign-in link</h2>
+                </div>
+                <span class="font-label text-label-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" data-design-text-token="label-md">14m ago</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                support@figma.com · Click the link inside to open your workspace.
+              </p>
+            </div>
+
+            <div role="button" tabindex="0" data-message-id="2" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="inbox-item w-full p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition duration-state-change ease-state-change cursor-pointer flex flex-col gap-gutter-xs">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">Vercel — Preview deployment ready</h2>
+                <span class="font-label text-label-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" data-design-text-token="label-md">38m ago</span>
+              </header>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                notifications@vercel.com · Production build completed in 24s.
+              </p>
+            </div>
+
+            <div id="inbox-empty-state" class="hidden flex-1 flex flex-col items-center justify-center gap-gutter-md py-gutter-lg text-center">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCATIfA9HZZpVq3O-b-N8Bpaw9OGHkE4EI5drcJ8eHSvKbJMPYEG_Uskzh4iuy8YFFykKZoModtaFDLiCATAvmPypDqFEfjDQFWlay4yGIiAO8sSEtlHsRS-uhyNBHi_PzRbw3jbP69_ZbGX7a7f-pQPum8NCg-k5PT37LevfENziUItpBuWiowYvB0goqRIgYfYTUMpu6nYGEsdn02opAvc_AO_qyWNhlcmeMc5sTMcXzlZmEVgMZINKTSWQHtkp54o4Ll" alt="Mailbox on moon illustration" class="w-44 h-44 object-contain rounded">
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                No incoming emails yet
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Pane: Message Reader -->
+        <article aria-label="Message reader" class="lg:col-span-7 min-h-[480px] rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container flex flex-col overflow-hidden">
+          <header class="p-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-start justify-between gap-gutter-md">
+            <div class="flex items-start gap-gutter-md min-w-0">
+              <div id="preview-avatar" class="w-10 h-10 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest flex items-center justify-center font-headline text-title-md text-light-primary dark:text-dark-primary shrink-0" aria-hidden="true">
+                G
+              </div>
+              <div class="flex flex-col gap-gutter-xs min-w-0">
+                <h2 id="preview-subject" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-md">
+                  Verify your new device
+                </h2>
+                <span id="preview-sender" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">
+                  From: noreply@github.com
+                </span>
+              </div>
+            </div>
+            <span id="preview-time" class="font-label text-label-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" data-design-text-token="label-md">
+              Today, 01:24
+            </span>
+          </header>
+
+          <div class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg">
+            <p id="preview-body" class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface max-w-prose text-pretty" data-design-text-token="body-lg">
+              A sign-in attempt requires further verification because we did not recognize your device. Enter the verification code below within 10 minutes to complete your login.
+            </p>
+
+            <!-- Extracted OTP Code Highlight -->
+            <div id="otp-box" class="w-full max-w-sm p-gutter-md rounded border border-dashed border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Verification Code</span>
+                <span id="otp-code" class="font-mono text-headline-md tabular-nums text-light-primary dark:text-dark-primary" data-design-text-token="headline-md">482910</span>
+              </div>
+              <button id="copy-otp-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm min-h-[40px] rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high active:scale-[0.98] transition duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+                <span id="copy-otp-label" class="font-label text-label-lg" data-design-text-token="label-lg">Copy code</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var prefixes = ['nova.orbit84', 'lunar.relay19', 'pixel.vault72', 'comet.drift31', 'echo.signal56', 'solar.pulse48'];
+      var currentIndex = 0;
+
+      var defaultMessages = [
+        {
+          initial: 'G',
+          sender: 'noreply@github.com',
+          subject: 'Verify your new device',
+          shortTitle: 'GitHub — Verify your new device',
+          summary: 'noreply@github.com · Your verification code is 482910.',
+          time: 'Today, 01:24',
+          relTime: '2m ago',
+          otp: '482910',
+          body: 'A sign-in attempt requires further verification because we did not recognize your device. Enter the verification code below within 10 minutes to complete your login.'
+        },
+        {
+          initial: 'F',
+          sender: 'support@figma.com',
+          subject: 'Magic sign-in link',
+          shortTitle: 'Figma — Magic sign-in link',
+          summary: 'support@figma.com · Click the link inside to open your workspace.',
+          time: 'Today, 01:12',
+          relTime: '14m ago',
+          otp: '',
+          body: 'Use your one-time sign-in link to access your Figma workspace. This link expires in 15 minutes and can only be used once.'
+        },
+        {
+          initial: 'V',
+          sender: 'notifications@vercel.com',
+          subject: 'Preview deployment ready',
+          shortTitle: 'Vercel — Preview deployment ready',
+          summary: 'notifications@vercel.com · Production build completed in 24s.',
+          time: 'Today, 00:48',
+          relTime: '38m ago',
+          otp: '',
+          body: 'Your latest commit passed all checks and is now live on the preview URL. No warnings were reported during the build.'
+        }
+      ];
+
+      var mailboxes = {
+        'nova.orbit84@t-mail.io': {
+          remainingSeconds: 3138,
+          messages: defaultMessages.slice()
+        }
+      };
+
+      var emailInput = document.getElementById('temp-email-input');
+      var copyBtn = document.getElementById('copy-btn');
+      var copyBtnLabel = document.getElementById('copy-btn-label');
+      var copyStatus = document.getElementById('copy-status');
+      var refreshBtn = document.getElementById('refresh-btn');
+      var customForm = document.getElementById('custom-email-form');
+      var customNameInput = document.getElementById('custom-name-input');
+      var customDomainSelect = document.getElementById('custom-domain-select');
+      var customStatus = document.getElementById('custom-status');
+      var validityTimer = document.getElementById('validity-timer');
+      var validityBarFill = document.getElementById('validity-bar-fill');
+      var validityProgressbar = document.getElementById('validity-progressbar');
+      var inboxList = document.getElementById('inbox-list');
+      var inboxCountBadge = document.getElementById('inbox-count-badge');
+      var previewAvatar = document.getElementById('preview-avatar');
+      var previewSender = document.getElementById('preview-sender');
+      var previewTime = document.getElementById('preview-time');
+      var previewSubject = document.getElementById('preview-subject');
+      var previewBody = document.getElementById('preview-body');
+      var otpBox = document.getElementById('otp-box');
+      var otpCode = document.getElementById('otp-code');
+      var copyOtpBtn = document.getElementById('copy-otp-btn');
+      var copyOtpLabel = document.getElementById('copy-otp-label');
+      var syncInboxBtn = document.getElementById('sync-inbox-btn');
+
+      var resetTimer = null;
+      var statusTimer = null;
+      var otpTimer = null;
+      var selectedMsgIndex = 0;
+
+      function formatTime(secs) {
+        var m = Math.floor(secs / 60);
+        var s = secs % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s + ' left';
+      }
+
+      function updateValidityBar(secs) {
+        var pct = Math.max(0, Math.min(100, Math.round((secs / 3600) * 100)));
+        validityTimer.textContent = formatTime(secs);
+        validityBarFill.style.width = pct + '%';
+        validityProgressbar.setAttribute('aria-valuenow', String(pct));
+      }
+
+      function renderInbox(address) {
+        var box = mailboxes[address];
+        if (!box) {
+          box = { remainingSeconds: 3600, messages: [] };
+          mailboxes[address] = box;
+        }
+
+        updateValidityBar(box.remainingSeconds);
+        inboxCountBadge.textContent = box.messages.length + (box.messages.length === 1 ? ' message' : ' messages');
+        if (selectedMsgIndex >= box.messages.length) selectedMsgIndex = 0;
+
+        var emptyEl = document.getElementById('inbox-empty-state');
+        if (emptyEl) {
+          if (box.messages.length === 0) {
+            emptyEl.classList.remove('hidden');
+          } else {
+            emptyEl.classList.add('hidden');
+          }
+        }
+
+        var items = inboxList.querySelectorAll('.inbox-item');
+        items.forEach(function (el, idx) {
+          if (idx < box.messages.length) {
+            el.classList.remove('hidden');
+            var msg = box.messages[idx];
+            var h2 = el.querySelector('h2');
+            var p = el.querySelector('p');
+            var timeEl = el.querySelector('header > span:last-child');
+            if (h2) h2.textContent = msg.shortTitle;
+            if (p) p.textContent = msg.summary;
+            if (timeEl) timeEl.textContent = msg.relTime;
+
+            if (idx === selectedMsgIndex) {
+              el.className = 'inbox-item w-full p-gutter-md rounded border border-light-primary dark:border-dark-primary bg-light-surface-container-high dark:bg-dark-surface-container-high transition duration-state-change ease-state-change cursor-pointer flex flex-col gap-gutter-xs';
+            } else {
+              el.className = 'inbox-item w-full p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high transition duration-state-change ease-state-change cursor-pointer flex flex-col gap-gutter-xs';
+            }
+          } else {
+            el.classList.add('hidden');
+          }
+        });
+
+        var activeMsg = box.messages[selectedMsgIndex];
+        if (activeMsg) {
+          previewAvatar.textContent = activeMsg.initial;
+          previewSender.textContent = 'From: ' + activeMsg.sender;
+          previewTime.textContent = activeMsg.time;
+          previewSubject.textContent = activeMsg.subject;
+          previewBody.textContent = activeMsg.body;
+          if (activeMsg.otp) {
+            otpCode.textContent = activeMsg.otp;
+            otpBox.classList.remove('hidden');
+          } else {
+            otpBox.classList.add('hidden');
+          }
+        } else {
+          previewAvatar.textContent = '—';
+          previewSender.textContent = 'Inbox: ' + address;
+          previewTime.textContent = '';
+          previewSubject.textContent = 'No message selected';
+          previewBody.textContent = 'Incoming emails sent to ' + address + ' will appear in the inbox list.';
+          otpBox.classList.add('hidden');
+        }
+      }
+
+      copyBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(emailInput.value).catch(function () {});
+        }
+        copyBtnLabel.textContent = 'Copied!';
+        copyStatus.classList.remove('opacity-0');
+        copyStatus.classList.add('opacity-100');
+        if (resetTimer) clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () {
+          copyBtnLabel.textContent = 'Copy';
+          copyStatus.classList.remove('opacity-100');
+          copyStatus.classList.add('opacity-0');
+        }, 1800);
+      });
+
+      copyOtpBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(otpCode.textContent).catch(function () {});
+        }
+        copyOtpLabel.textContent = 'Copied!';
+        if (otpTimer) clearTimeout(otpTimer);
+        otpTimer = setTimeout(function () {
+          copyOtpLabel.textContent = 'Copy code';
+        }, 1800);
+      });
+
+      refreshBtn.addEventListener('click', function () {
+        currentIndex = (currentIndex + 1) % prefixes.length;
+        var nextAddress = prefixes[currentIndex] + '@' + customDomainSelect.value;
+        emailInput.value = nextAddress;
+        selectedMsgIndex = 0;
+        renderInbox(nextAddress);
+      });
+
+      customForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var raw = (customNameInput.value || '').trim().toLowerCase();
+        if (!raw) return;
+
+        var address = '';
+        if (raw.indexOf('@') !== -1) {
+          var parts = raw.split('@');
+          var localPart = (parts[0] || '').replace(/[^a-z0-9._-]/g, '');
+          var domainPart = (parts[1] || '').replace(/[^a-z0-9.-]/g, '');
+          if (!localPart || !domainPart) return;
+          address = localPart + '@' + domainPart;
+          for (var i = 0; i < customDomainSelect.options.length; i++) {
+            if (customDomainSelect.options[i].value === domainPart) {
+              customDomainSelect.value = domainPart;
+              break;
+            }
+          }
+        } else {
+          var cleanName = raw.replace(/[^a-z0-9._-]/g, '');
+          if (!cleanName) return;
+          address = cleanName + '@' + customDomainSelect.value;
+        }
+
+        var existed = Boolean(mailboxes[address]);
+        emailInput.value = address;
+        selectedMsgIndex = 0;
+        renderInbox(address);
+
+        customStatus.textContent = existed ? 'Restored existing inbox' : 'New inbox created';
+        customStatus.classList.remove('opacity-0');
+        customStatus.classList.add('opacity-100');
+        if (statusTimer) clearTimeout(statusTimer);
+        statusTimer = setTimeout(function () {
+          customStatus.classList.remove('opacity-100');
+          customStatus.classList.add('opacity-0');
+        }, 2200);
+      });
+
+      inboxList.addEventListener('click', function (e) {
+        var item = e.target.closest('.inbox-item');
+        if (!item) return;
+        selectedMsgIndex = Number(item.getAttribute('data-message-id')) || 0;
+        renderInbox(emailInput.value);
+      });
+
+      syncInboxBtn.addEventListener('click', function () {
+        renderInbox(emailInput.value);
+      });
+
+      setInterval(function () {
+        var addr = emailInput.value;
+        if (mailboxes[addr] && mailboxes[addr].remainingSeconds > 0) {
+          mailboxes[addr].remainingSeconds -= 1;
+          updateValidityBar(mailboxes[addr].remainingSeconds);
+        }
+      }, 1000);
+    })();
+  </script>
+
+
+</body></html>
